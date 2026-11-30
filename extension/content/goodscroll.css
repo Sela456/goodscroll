@@ -1,0 +1,77 @@
+/* Hold posts back until GoodScroll has checked them (only while filters are on). */
+html.gs-active :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer,
+  ytd-grid-video-renderer, ytd-reel-item-renderer):not([data-gs-state]),
+html.gs-active :is(yt-lockup-view-model, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2):not([data-gs-state]):not(:is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-reel-item-renderer) *),
+html.gs-active article[data-testid="tweet"]:not([data-gs-state]),
+html.gs-active article:has(shreddit-post):not([data-gs-state]),
+html.gs-active div.thing.link:not([data-gs-state]),
+html.gs-active [data-gs-state="pending"] {
+  visibility: hidden !important;
+}
+
+html.gs-active [data-gs-state="blocked"] {
+  position: relative !important;
+}
+/* Room for the cover's buttons on short posts. */
+html.gs-active.gs-mode-blur [data-gs-state="blocked"] { min-height: 120px; }
+
+/* Blur mode: the card stays in place, covered. */
+html.gs-active.gs-mode-blur [data-gs-state="blocked"] > :not(.gs-overlay) {
+  filter: blur(18px) saturate(0.4) !important;
+  opacity: 0.35 !important;
+  pointer-events: none !important;
+}
+
+/* Hide mode: the card is removed from the feed. */
+html.gs-active.gs-mode-hide [data-gs-state="blocked"] {
+  display: none !important;
+}
+
+.gs-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(234, 245, 249, 0.82);
+  color: #00475f;
+  font: 500 13px/1.4 Roboto, Arial, sans-serif;
+  text-align: center;
+}
+html.gs-dark .gs-overlay {
+  background: rgba(11, 31, 42, 0.85);
+  color: #cfeaf4;
+}
+.gs-overlay .gs-title { font-size: 14px; font-weight: 700; }
+.gs-overlay .gs-why { font-size: 12px; opacity: 0.85; }
+.gs-overlay .gs-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+
+.gs-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 16px;
+  padding: 6px 12px;
+  min-height: 32px;
+  background: #006994;
+  color: #fff;
+  font: 500 12px/1 Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+.gs-btn:hover { background: #00475f; }
+.gs-btn.gs-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.gs-btn.gs-ghost:hover { background: rgba(0, 105, 148, 0.12); }
+
+/* The single floating "Hide" button for posts that slipped through. */
+.gs-btn.gs-float-flag {
+  position: fixed;
+  z-index: 2147483646;
+  display: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.gs-btn.gs-float-flag.gs-show { display: inline-flex; align-items: center; }
+html.gs-site-x .gs-overlay, html.gs-site-reddit .gs-overlay { border-radius: 0; }

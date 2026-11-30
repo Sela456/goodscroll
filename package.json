@@ -1,0 +1,14 @@
+{
+  "name": "goodscroll",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Plain-English feed filters for YouTube, X and Reddit. The AI runs privately in your browser.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs --zip"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}

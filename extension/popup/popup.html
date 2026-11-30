@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GoodScroll</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" width="28" height="28" alt="">
+    <h1>Good<span>Scroll</span></h1>
+    <label class="switch" title="Turn GoodScroll on or off">
+      <input type="checkbox" id="enabled" aria-label="GoodScroll on">
+      <span class="track"><span class="thumb"></span></span>
+    </label>
+  </header>
+
+  <div id="statusBox" class="status" role="status">
+    <span id="status">Checking AI…</span>
+    <span id="statusDetail" class="detail" hidden></span>
+    <button id="retry" type="button" class="link" hidden>Try again</button>
+  </div>
+
+  <div id="siteRow" class="here" hidden>
+    <span>Filtering on <strong id="siteName"></strong></span>
+    <button id="pauseSite" type="button" class="pill" aria-pressed="false">Pause here</button>
+  </div>
+
+  <section>
+    <h2>Never show me…</h2>
+    <ul id="filters"></ul>
+    <form id="add">
+      <label for="newFilter" class="sr-only">New filter</label>
+      <input id="newFilter" type="text" maxlength="120" placeholder="e.g. celebrity drama" autocomplete="off">
+      <button type="submit">Add</button>
+    </form>
+    <p class="hint">Describe it in plain words. GoodScroll matches meaning, not just exact words. Tap a site under a filter to switch it off there.</p>
+  </section>
+
+  <section>
+    <h2><label for="sensitivity">How strict?</label></h2>
+    <input id="sensitivity" type="range" min="1" max="5" step="1">
+    <div class="scale"><span>Gentle</span><span>Balanced</span><span>Strict</span></div>
+  </section>
+
+  <section>
+    <h2>Hidden posts should…</h2>
+    <div class="choice">
+      <label><input type="radio" name="mode" value="blur"> Stay, covered</label>
+      <label><input type="radio" name="mode" value="hide"> Disappear</label>
+    </div>
+  </section>
+
+  <section class="learned">
+    <span id="learned">Learned from you: nothing yet</span>
+    <button id="resetExamples" type="button" class="link">Reset</button>
+  </section>
+
+  <footer>
+    <p>Works on YouTube, X and Reddit. Free plan · the AI runs on your computer, nothing is sent anywhere.</p>
+    <p><button id="feedback" type="button" class="link">Send feedback</button> · hello.goodscroll@gmail.com</p>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

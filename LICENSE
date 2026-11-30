@@ -1,0 +1,37 @@
+GoodScroll Source-Available License
+Copyright (c) 2026 GoodScroll (hello.goodscroll@gmail.com). All rights reserved.
+
+The source code in this repository is published so that people can read it,
+check what it does, and install GoodScroll for their own use.
+
+You MAY:
+  1. View and read the source code.
+  2. Download, install and use GoodScroll on your own devices for personal,
+     non-commercial use, including through your browser's developer mode.
+  3. Modify your own installed copy for your personal use only.
+  4. Open issues and suggest changes in this repository. Contributions you
+     submit may be used by GoodScroll under these same terms.
+
+You MAY NOT, without prior written permission from GoodScroll:
+  1. Copy, redistribute, publish, sell, sublicense or otherwise share
+     GoodScroll or any modified version of it, in whole or in part.
+  2. Upload GoodScroll or any modified version of it to any extension store,
+     app store, website or download service.
+  3. Use GoodScroll's code, name, logo or branding in another product or
+     service, or use GoodScroll commercially (including inside a company,
+     product or paid service).
+
+Third-party components included in release downloads (Transformers.js,
+ONNX Runtime Web, and the downloaded AI model) remain under their own
+licences, which are included with those files. This license does not restrict
+your rights under those licences.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+For permission requests: hello.goodscroll@gmail.com

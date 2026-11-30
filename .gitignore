@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# AI runtime files are copied in by "npm run build" (too large for the repo)
+extension/lib/transformers.min.js
+extension/lib/ort-wasm-*
+extension/lib/LICENSE-*
+extension/lib/NOTICE-*
+.DS_Store
+Thumbs.db
